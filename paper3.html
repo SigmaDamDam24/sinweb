@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120b28">
+  <title>Sinhala Paper III | DamDam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="paper3.css">
+  <script src="paper3.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="sinhala.html">SINHALA</a>
+    <div class="topbar-right">
+      <span>O/L · PAPER III</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="toolbar" aria-label="Extract filters">
+      <label class="filter-label" for="year-filter">YEAR</label>
+      <select id="year-filter">
+        <option value="all">All years</option>
+      </select>
+      <button id="flag-filter" class="tool-button" type="button" aria-pressed="false">⚑ Flagged</button>
+      <button id="random-button" class="random-button" type="button">↻ Random extract</button>
+    </section>
+
+    <section id="viewer" class="viewer" aria-live="polite">
+      <div class="viewer-heading">
+        <div>
+          <p class="eyebrow" id="extract-meta">LOADING DATABASE</p>
+          <h2 id="extract-title">Preparing your extract…</h2>
+        </div>
+        <button id="flag-button" class="flag-button" type="button" aria-pressed="false" title="Flag this extract">⚑</button>
+      </div>
+
+      <div class="statement-panel">
+        <div class="panel-label"><span>THE EXTRACT</span><span id="statement-id"></span></div>
+        <img id="statement-image" class="statement-image" alt="Sinhala literature extract statement" loading="eager">
+      </div>
+
+      <div class="questions-heading">
+        <h3>Subquestions</h3>
+        <p>Hover over a question (or tap it) to reveal its marking-scheme answer.</p>
+      </div>
+      <div class="question-grid" id="question-grid">
+        <article class="question-card" data-index="0">
+          <div class="question-card-head"><span class="question-label">(අ)</span><span class="reveal-hint">HOVER TO REVEAL ANSWER</span></div>
+          <div class="image-frame question-frame"><img class="question-image" alt="Subquestion (අ)" loading="lazy"></div>
+          <div class="answer-panel" aria-hidden="true">
+            <div class="answer-heading">MARKING SCHEME · (අ)</div>
+            <img class="answer-image" alt="Answer for subquestion (අ)" loading="lazy">
+          </div>
+          <button class="reveal-button" type="button" aria-expanded="false">Show answer</button>
+        </article>
+        <article class="question-card" data-index="1">
+          <div class="question-card-head"><span class="question-label">(ආ)</span><span class="reveal-hint">HOVER TO REVEAL ANSWER</span></div>
+          <div class="image-frame question-frame"><img class="question-image" alt="Subquestion (ආ)" loading="lazy"></div>
+          <div class="answer-panel" aria-hidden="true">
+            <div class="answer-heading">MARKING SCHEME · (ආ)</div>
+            <img class="answer-image" alt="Answer for subquestion (ආ)" loading="lazy">
+          </div>
+          <button class="reveal-button" type="button" aria-expanded="false">Show answer</button>
+        </article>
+      </div>
+      <p class="source-note">Question images: original question papers · Answer images: corresponding marking schemes.</p>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <h2>No extracts in this filter.</h2>
+      <p>Try another year or turn off the Flagged filter.</p>
+    </section>
+    <footer>© DamDam · Sinhala O/L Paper III practice</footer>
+  </main>
+  <noscript>This page needs JavaScript enabled to load the extract database.</noscript>
+  <p style="font-family: montserrat; color:rgba(255,255,255,0.5); text-align: right;">© DamDam 2026</p>
+        <svg aria-hidden="true" width="0" height="0" style="position: absolute;">
+            <defs>
+                <filter id="displacementFilter" x="-20%" y="-20%" width="140%" height="140%">
+                    <feTurbulence
+                        type="fractalNoise"
+                        baseFrequency="0.015 0.02"
+                        numOctaves="2"
+                        seed="3"
+                        result="noise"
+                    />
+                    <feDisplacementMap
+                        in="SourceGraphic"
+                        in2="noise"
+                        scale="24"
+                        xChannelSelector="R"
+                        yChannelSelector="G"
+                    />
+                </filter>
+            </defs>
+        </svg>
+        <template>
+            <div class="card">
+                <slot></slot>
+            </div>
+        </template>
+</body>
+</html>
